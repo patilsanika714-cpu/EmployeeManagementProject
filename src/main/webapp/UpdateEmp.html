@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Update Employee</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{
+    margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif;
+}
+body{
+    height:100vh; background: linear-gradient(135deg,#667eea,#764ba2);
+    display:flex; align-items:center; justify-content:center;
+}
+.update-card{
+    width:420px; background:#fff; padding:30px; border-radius:16px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+.update-card h2{text-align:center; color:#333; margin-bottom:20px;}
+.input-group{margin-bottom:15px;}
+.input-group label{display:block; font-size:14px; color:#555; margin-bottom:5px;}
+.input-group input, .input-group select{
+    width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-size:14px;
+}
+.btn-update{
+    width:100%; padding:12px; background: linear-gradient(to right,#667eea,#764ba2);
+    border:none; border-radius:10px; color:white; font-size:16px; cursor:pointer;
+}
+.btn-update:hover{opacity:0.9;}
+.back-link{display:block; text-align:center; margin-top:12px; text-decoration:none; color:#667eea; font-size:14px;}
+.success, .error{
+    padding:10px; border-radius:8px; text-align:center; margin-bottom:15px; display:none;
+}
+.success{background:#d4edda; color:#155724;}
+.error{background:#f8d7da; color:#721c24;}
+</style>
+</head>
+<body>
+
+<div class="update-card">
+    <h2>Update Employee</h2>
+
+    <!-- Messages -->
+    <div class="success" id="successMsg">✅ Employee updated successfully!</div>
+    <div class="error" id="errorMsg">❌ Employee ID not found!</div>
+
+    <form id="updateForm">
+        <div class="input-group">
+            <label>Employee ID</label>
+            <input type="number" name="emp_id" required>
+        </div>
+
+        <div class="input-group">
+            <label>Department</label>
+            <select name="department" required>
+                <option value="">Select</option>
+                <option>HR</option>
+                <option>IT</option>
+                <option>Finance</option>
+                <option>Sales</option>
+                <option>Marketing</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Designation</label>
+            <select name="designation" required>
+                <option value="">Select</option>
+                <option>Manager</option>
+                <option>Developer</option>
+                <option>Tester</option>
+                <option>Executive</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-update">Update Employee</button>
+        <a href="dashboard.jsp" class="back-link">← Back to Dashboard</a>
+    </form>
+</div>
+
+<script>
+// AJAX form submission
+document.getElementById("updateForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    let formData = new FormData(this);
+
+    fetch("UpdateEmployee", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.text())
+    .then(data => {
+        if(data.trim() === "success"){
+            document.getElementById("successMsg").style.display="block";
+            document.getElementById("errorMsg").style.display="none";
+        } else if(data.trim() === "notfound"){
+            document.getElementById("successMsg").style.display="none";
+            document.getElementById("errorMsg").style.display="block";
+        } else {
+            document.getElementById("successMsg").style.display="none";
+            document.getElementById("errorMsg").textContent = "❌ Something went wrong!";
+            document.getElementById("errorMsg").style.display="block";
+        }
+    })
+    .catch(err=>{
+        document.getElementById("successMsg").style.display="none";
+        document.getElementById("errorMsg").textContent = "❌ Error connecting to server!";
+        document.getElementById("errorMsg").style.display="block";
+    });
+});
+</script>
+
+</body>
+</html>

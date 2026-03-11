@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Employee Profile</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    padding:20px;
+}
+.container{
+    max-width:600px;
+    background:white;
+    padding:20px;
+    margin:auto;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h2{
+    text-align:center;
+    color:#333;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#0056b3;
+}
+.profile{
+    margin-top:20px;
+    display:none;
+}
+.profile p{
+    padding:5px 0;
+    border-bottom:1px solid #ddd;
+}
+.back{
+    margin-top:15px;
+    text-align:center;
+}
+.back a{
+    text-decoration:none;
+    color:white;
+    background:#28a745;
+    padding:8px 15px;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Employee Profile</h2>
+
+    <input type="number" id="empId" placeholder="Enter Employee ID">
+    <button onclick="loadProfile()">View Profile</button>
+
+    <div class="profile" id="profileBox">
+        <p><b>ID:</b> <span id="id"></span></p>
+        <p><b>Name:</b> <span id="name"></span></p>
+        <p><b>Email:</b> <span id="email"></span></p>
+        <p><b>Phone:</b> <span id="phone"></span></p>
+        <p><b>Department:</b> <span id="department"></span></p>
+        <p><b>Designation:</b> <span id="designation"></span></p>
+        <p><b>Salary:</b> ₹<span id="salary"></span></p>
+        <p><b>Join Date:</b> <span id="joindate"></span></p>
+    </div>
+
+    <div class="back">
+        <a href="dashboard.jsp">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+function loadProfile(){
+    let id = document.getElementById("empId").value;
+
+    fetch("EmployeeProfile?id=" + id)
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("profileBox").style.display = "block";
+        document.getElementById("id").innerText = data.id;
+        document.getElementById("name").innerText = data.name;
+        document.getElementById("email").innerText = data.email;
+        document.getElementById("phone").innerText = data.phone;
+        document.getElementById("department").innerText = data.department;
+        document.getElementById("designation").innerText = data.designation;
+        document.getElementById("salary").innerText = data.salary;
+        document.getElementById("joindate").innerText = data.joinDate;
+    })
+    .catch(err => alert("Employee not found"));
+}
+</script>
+
+</body>
+</html>
